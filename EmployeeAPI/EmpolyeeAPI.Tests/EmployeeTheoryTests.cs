@@ -1,6 +1,4 @@
 
-using EmployeeAPI.Services;
-
 namespace EmpolyeeAPI.Tests;
 
 public class EmployeeTheoryTests
@@ -25,13 +23,10 @@ public class EmployeeTheoryTests
     public void GetById_ShouldReturnEmployee_ForValidId(
         int id, string expectedName)
     {
-        // Arrange
-        var service = new EmployeeServices();
+        var fixture = new EmployeeFixture();
 
-        // Act
-        var result = service.GetById(id);
+        var result = fixture.Service.GetById(id);
 
-        // Assert
         Assert.NotNull(result);
         Assert.Equal(expectedName, result.Name);
     }
@@ -43,13 +38,10 @@ public class EmployeeTheoryTests
     [InlineData(100)]
     public void GetById_ShouldReturnNull_ForInvalidId(int id)
     {
-        // Arrange
-        var service = new EmployeeServices();
+        var fixture = new EmployeeFixture();
 
-        // Act
-        var result = service.GetById(id);
+        var result = fixture.Service.GetById(id);
 
-        // Assert
         Assert.Null(result);
     }
 }
